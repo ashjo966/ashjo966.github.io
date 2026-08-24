@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Letter Wizard | Ashwin Joshi</title>
+    <meta name="description" content="Vibecoding a Cover Letter generator using Replit.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ashjo966.github.io/cover-letter-wizard.html">
+    <meta property="og:title" content="Cover Letter Wizard | Ashwin Joshi">
+    <meta property="og:description" content="Vibecoding a Cover Letter generator using Replit.">
+    <meta property="og:image" content="https://ashjo966.github.io/Ashwin_OGImg.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ashjo966.github.io/cover-letter-wizard.html">
+    <meta property="twitter:title" content="Cover Letter Wizard | Ashwin Joshi">
+    <meta property="twitter:description" content="Vibecoding a Cover Letter generator using Replit.">
+    <meta property="twitter:image" content="https://ashjo966.github.io/Ashwin_OGImg.png">
+
+    <link rel="icon" type="image/png" href="ProfilePic_circle.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+        .project-page-header {
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .back-link {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .back-link:hover {
+            color: var(--primary);
+        }
+        
+        .project-hero {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #111827;
+        }
+        
+        .project-details {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .project-details h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-main);
+        }
+        
+        .project-details .project-tags {
+            margin-bottom: 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .project-details .project-tags span {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 0.35rem 0.9rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .project-hero {
+                height: 180px;
+            }
+            .project-details h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Project content styles */
+        .project-section-block {
+            margin-top: 3.5rem;
+            margin-bottom: 3.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .project-section-block p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .project-section-block ul,
+        .project-section-block ol {
+            padding-left: 1.25rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-section-block ul {
+            list-style-type: disc;
+        }
+
+        .project-section-block li {
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Section header styles with SVG alignment */
+        .project-section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            position: relative;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .project-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Results Metrics */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            align-items: stretch;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(249, 250, 251, 0.8) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+            border-color: rgba(234, 88, 12, 0.3);
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .metric-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        pre {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        code {
+            font-family: 'IBM Plex Mono', Consolas, Monaco, monospace;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+    <header class="project-page-header">
+        <a href="index.html#projects" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Portfolio
+        </a>
+    </header>
+
+    <main>
+        <img src="cover_letter.jpg" alt="Cover Letter Wizard Cover" class="project-hero">
+        
+        <div class="project-details">
+            <h1>
+                <img src="coverletter.png" alt="Cover Letter Wizard" style="width: 48px; height: 48px; object-fit: contain; border-radius: 4px;">
+                Cover Letter Wizard
+            </h1>
+
+            <div class="project-tags" style="margin-bottom: 1.25rem; margin-top: -0.5rem;">
+                <span>Vibe Coding</span>
+                <span>Replit</span>
+                <span>AI Product Development</span>
+                <span>Rapid Prototyping</span>
+            </div>
+
+            <div class="project-tools" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 3rem; flex-wrap: wrap;">
+                <h3 style="font-size: 1.1rem; font-weight: 600; color: var(--text-main); margin: 0; white-space: nowrap;">Tools Used:</h3>
+                <div class="tag-cloud">
+                    <span class="tag tool"><img src="replit-icon.png" alt="Replit" class="tool-logo"> Replit</span>
+                </div>
+            </div>
+
+            <!-- Project Showcase Image -->
+            <div style="text-align: center; margin-top: 2rem; margin-bottom: 3.5rem;">
+                <img src="Replit.jpg" alt="Replit Project Showcase" style="max-width: 200px; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid var(--border-color);">
+            </div>
+
+            <!-- Problem Statements Section -->
+            <section class="project-section-block">
+                <h2 class="project-section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Problem statements
+                </h2>
+                <ul>
+                    <li>Back in 2022, before ChatGPT and other LLMs were around, I spent 45 to 60 minutes writing a fresh cover letter for every single product role I applied for in Europe.</li>
+                    <li>Job application conversion rates are notoriously low, so spending an hour per application simply did not justify the effort.</li>
+                    <li>Many European countries treat cover letters as a strict requirement, which meant I couldn't just skip writing them.</li>
+                </ul>
+            </section>
+
+            <!-- Discovery Section -->
+            <section class="project-section-block">
+                <h2 class="project-section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    Discovery
+                </h2>
+                <ul>
+                    <li>While applying for roles across Europe, I realized places like Germany, Austria, Switzerland, France, the UK, and the Netherlands heavily expect a tailored cover letter to even consider your profile.</li>
+                    <li>Writing each one by hand burned a massive amount of time and energy without guaranteeing an interview.</li>
+                    <li>I constantly ran into job descriptions written in German or French while my CV was in English, making the application process even harder to navigate.</li>
+                    <li>Even in 2026, I realized that if you ask an LLM to write a cover letter, you still have to manually copy it, paste it into a Word file, format it, then convert it into a pdf before it can be submitted.</li>
+                </ul>
+            </section>
+
+            <!-- Solution Section -->
+            <section class="project-section-block">
+                <h2 class="project-section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    Solution
+                </h2>
+                <ul>
+                    <li>I finally got an opportunity to build my product during the "Ship it with Replit" event hosted by The Product Folks in Bengaluru on August 9th. Building and testing this out was made possible thanks to the $45 worth of free Replit credits that I got as a participant.</li>
+                    <li>Using Replit, I created a tool that automatically matches your CV against the job description to generate a tailored cover letter.</li>
+                    <li>I added smart language detection so the tool flags when a job posting is in a different language and asks if you want your cover letter generated in that native language.</li>
+                </ul>
+            </section>
+
+            <!-- Implementation Section -->
+            <section class="project-section-block">
+                <h2 class="project-section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    Implementation
+                </h2>
+                <ul>
+                    <li>
+                        I started with a few prompts in Gemini to learn about the nuances that each Cover Letter requires across the world, and if they can follow the same format.
+                        <p style="margin-top: 1rem; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-main);">Question 1</p>
+                        <pre><code>What are the essential elements that a cover letter should have?</code></pre>
+                        <p style="margin-top: 1rem; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-main);">Question 2</p>
+                        <pre><code>Should the cover letter be specific according to countries or regions? Like should the cover letters be different for Europe vs US etc?</code></pre>
+                    </li>
+                    <li>
+                        This gave me a good insight and confirmed 3 facts for me:
+                        <ol style="margin-top: 0.5rem;">
+                            <li>What should be the bare minimum details that a cover letter should contain.</li>
+                            <li>The format of the Cover Letter can be the same across the world.</li>
+                            <li>The language of the Cover Letter should be the same as the Job Description's language.</li>
+                        </ol>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- MVP 1 Section -->
+            <section class="project-section-block">
+                <h2 class="project-section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    MVP 1
+                </h2>
+                <ul>
+                    <li>
+                        Building with Replit is much more simple since a lot of integrations and architecture decisions are handled directly by Replit. The prompt for MVP 1 was very simple:
+                        <pre style="margin-top: 1rem;"><code>Create a Cover Letter generator website. The website should be accessible and navigable for mobile, laptop and pad. The user journey is as follows:
+
+1. User comes to the website
+2. User pastes their CV in plaintext format
+3. User enters the Organisation name that they are applying for, the position name, and position job description.
+4. An AI engine reads all the inputs and generates a cover letter.
+5. User gets a chance to preview their cover letter.
+6. The user from the preview page can then choose to export the cover letter in either pdf or word format.</code></pre>
+                    </li>
+                    <li>
+                        Once this was built and ready, I tested it out a few times, but I was not happy with the format. The cover letter .doc file that it generated was too unstructured. So, naturally, the next step was to ask for it to be improved. However, it cannot improve without being provided a reference point for it to follow. So I dug and found an old Cover Letter that I had manually prepared sometime back in 2022. Providing the file to Replit fixed the file's formatting issues:
+                        <pre style="margin-top: 1rem;"><code>Ensure the following rules are followed for the generated cover letter:
+
+1. Limit the number of words to 250 words.
+2. Follow the EXACT format of the attached sample cover letter to the absolute minute detail. Including the name in large font at the top, followed by a line, then followed by my contact details, then today's date, so on and so forth
+3. Use the file name as "FirstnameLastname_CoverLetter".</code></pre>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- MVP 2 Section -->
+            <section class="project-section-block">
+                <h2 class="project-section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    MVP 2
+                </h2>
+                <ul>
+                    <li>
+                        Once MVP 1 was successfully tested and live, I decided to add more features to make Cover Letter generation more convenient.
+                        <pre style="margin-top: 1rem;"><code>On the Homepage, add a functionality that allows the user to upload their CV (pdf or word) so that the generation engine can read the CV and then generate the cover letter. Give an option to paste the CV in plain text too, so either upload CV or paste CV in plaintext. As Step 2, if the CV file reading fails, ask the user to paste the CV in plaintext. Also for job description, allow the user to provide a link of the job description. Give an option to paste the job description too, so either provide the job description via link or paste the job description. In case the webpage is unavailable or parsing fails, ask user to manually paste the job description as plaintext as Step 2.
+
+Make the "Organisation name" and "Position name" optional if the user is providing job post URL. Pick up the organisation name and position name from the URL itself. In case the webpage is unavailable, ask user to paste the job description, organisation name and position name.</code></pre>
+                    </li>
+                    <li>Features like allowing user to upload their CV and pasting Job Description link lets users use the Cover Letter generator on their phones too.</li>
+                </ul>
+            </section>
+
+            <!-- MVP 3 Section -->
+            <section class="project-section-block" style="margin-bottom: 5rem;">
+                <h2 class="project-section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    MVP 3
+                </h2>
+                <ul>
+                    <li>
+                        Once MVP 2 was successfully tested and live, I decided to add translation features.
+                        <pre style="margin-top: 1rem;"><code>Add a feature that detects the language of the job description and asks if it wants the cover letter to match the language.
+
+For example, if the plaintext / website job description is in Japanese, ask the user if they want the cover letter to be generated in Japanese. If the plaintext / website job description is in English, no changes required.</code></pre>
+                    </li>
+                    <li>This feature ensured users don't have to translate their Cover Letter into another language before submitting it.</li>
+                    <li>This feature has been purposefully made optional by me, so users still have an option to proceed with English if required.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
